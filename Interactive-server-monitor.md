@@ -1,5 +1,7 @@
 Feature:
 can specify cpu usage threshold and run time threshold.
+for exameple: cpu usage threshold: 80, run time threshold: 200 minutes.
+can use parameters to change them, when run the monitor tools.
 
 Implimentation:
 1) Use "who" command to get the users login ttys.
@@ -14,5 +16,7 @@ pick up the threads that the cpu and run time exceed the threshold.
 3) Use "ps -p $PID  ruser=userForLongName " to get the full user name.
 Notice: sometimes, the result is blank, because the thread maybe over.
 
-4) Use 
+4) Use "echo \“$sessage_str\” \| write username  pst/xx" command to print warning information to users terminals.
+
+Notice: some abnormal thread's user maybe exit the terminals, but they thread running yet. we can't print warning message to them for this case. So need to record this information, and kill those abnormal thread manual.
 
